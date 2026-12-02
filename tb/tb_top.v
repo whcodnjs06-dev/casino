@@ -11,7 +11,7 @@ module tb_top;
     wire [3:0] motor, fled_r, fled_g, fled_b;
 
     top #(.CLK_HZ(20_000), .STEPS_PER_REV(MOTOR_STEPS)) dut (
-        .clk(clk), .dip_rst(dip_rst), .dip_start(dip_start), .key(keypad),
+        .clk(clk), .dip_rst(dip_rst), .dip_start(dip_start), .dip_setup(1'b0), .key(keypad),
         .seg_data(seg_data), .seg_com(seg_com),
         .lcd_e(lcd_e), .lcd_rs(lcd_rs), .lcd_rw(lcd_rw), .lcd_data(lcd_data),
         .stepmotor(motor), .servo(servo), .piezo(piezo),

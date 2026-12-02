@@ -10,6 +10,9 @@ module tb_piezo;
 
     integer cyc = 0, toggles = 0, last_toggle = 0, first_half = 0, final_half = 0, g;
     reg prev = 0;
+    wire piezo_busy = (dut.sfx != 0);
+    integer last_note_half = 0;       // 마지막으로 연주한 음표의 반주기
+    always @(negedge clk) if (dut.half != 0) last_note_half = dut.half;
     always @(negedge clk) begin
         cyc = cyc + 1;
         if (piezo !== prev) begin
@@ -45,11 +48,13 @@ module tb_piezo;
     initial begin
         wait_cycles(5);   // 시각 0의 초기값 적용 이후부터 측정
         silent_now;
-        play(6'b000010); wait_cycles(110_000);        // 승리: 상승음 C5 → C6
+        play(6'b000010); wait_cycles(150_000);        // 승리 팡파레: 1.5초 뒤에도 연주 중
+        `CHECK(toggles > 0 && piezo_busy, "win sound longer than 1.5 s")
+        wait_cycles(100_000);                         // 2.5초에는 끝남
         `CHECK(first_half >= 94 && first_half <= 97, "win starts at C5")
-        `CHECK(final_half >= 46 && final_half <= 49, "win ends at C6")
+        `CHECK(last_note_half == 100_000 / (2 * 1568), "win ends at G6")
         silent_now;
-        play(6'b000100); wait_cycles(110_000);        // 패배: 하강음
+        play(6'b000100); wait_cycles(220_000);        // 패배: 내려가는 트롬본 G4 → D4
         `CHECK(final_half > first_half && first_half > 0, "lose goes down")
         silent_now;
         play(6'b000001); wait_cycles(90_000);         // 경고음은 1초 안에 끝남

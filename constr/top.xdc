@@ -7,6 +7,8 @@ create_clock -period 1000.000 -name clk [get_ports clk]
 # DIP1 = 리셋, DIP2 = 시작
 set_property PACKAGE_PIN Y1 [get_ports dip_rst]
 set_property PACKAGE_PIN W3 [get_ports dip_start]
+# DIP3 = 룰렛 영점 맞추기 모드
+set_property PACKAGE_PIN U2 [get_ports dip_setup]
 
 # 키패드 KEY01~KEY12
 set_property PACKAGE_PIN K4 [get_ports {key[0]}]

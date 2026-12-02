@@ -8,7 +8,7 @@ module tb_stepper;
     wire [3:0] motor;
     wire busy, done, click;
     stepper #(.CLK_HZ(2_000), .STEPS_PER_REV(MOTOR_STEPS)) dut (
-        .clk(clk), .rst(rst), .start(start), .target(target),
+        .clk(clk), .rst(rst), .start(start), .target(target), .jog(1'b0), .jog_n(16'd0), .zero(1'b0),
         .stepmotor(motor), .busy(busy), .done(done), .click(click));
 
     // 10으로 나누어떨어지지 않는 경우
@@ -16,7 +16,7 @@ module tb_stepper;
     wire [3:0] motor48;
     wire done48;
     stepper #(.CLK_HZ(2_000), .STEPS_PER_REV(48)) dut48 (
-        .clk(clk), .rst(1'b0), .start(start48), .target(target),
+        .clk(clk), .rst(1'b0), .start(start48), .target(target), .jog(1'b0), .jog_n(16'd0), .zero(1'b0),
         .stepmotor(motor48), .busy(), .done(done48), .click());
 
     `include "motor_model.vh"

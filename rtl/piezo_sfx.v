@@ -42,17 +42,36 @@ module piezo_sfx #(
                 4'd2: `NOTE(`HP(220), 400)
                 default: ;
             endcase
-            S_WIN: case (idx)                      // 상승음
-                4'd0: `NOTE(`HP(523), 150)
-                4'd1: `NOTE(`HP(659), 150)
-                4'd2: `NOTE(`HP(784), 150)
-                4'd3: `NOTE(`HP(1047), 300)
+            S_WIN: case (idx)                      // 승리 팡파레 (약 2.4초, 결과 연출 3초 안)
+                4'd0:  `NOTE(`HP(523), 120)        // C5
+                4'd1:  `NOTE(`HP(659), 120)        // E5
+                4'd2:  `NOTE(`HP(784), 120)        // G5
+                4'd3:  `NOTE(`HP(1047), 240)       // C6
+                4'd4:  `NOTE(0, 60)
+                4'd5:  `NOTE(`HP(784), 120)        // G5
+                4'd6:  `NOTE(`HP(1047), 360)       // C6
+                4'd7:  `NOTE(0, 80)
+                4'd8:  `NOTE(`HP(880), 140)        // A5
+                4'd9:  `NOTE(`HP(988), 140)        // B5
+                4'd10: `NOTE(`HP(1047), 140)       // C6
+                4'd11: `NOTE(`HP(1319), 140)       // E6
+                4'd12: `NOTE(`HP(1568), 600)       // G6 길게
                 default: ;
             endcase
-            S_LOSE: case (idx)                     // 하강음
-                4'd0: `NOTE(`HP(392), 200)
-                4'd1: `NOTE(`HP(330), 200)
-                4'd2: `NOTE(`HP(262), 400)
+            S_LOSE: case (idx)                     // "빠바바밤~" 풀죽은 트롬본 (약 1.9초)
+                4'd0:  `NOTE(`HP(392), 260)        // G4
+                4'd1:  `NOTE(0, 60)
+                4'd2:  `NOTE(`HP(370), 260)        // F#4
+                4'd3:  `NOTE(0, 60)
+                4'd4:  `NOTE(`HP(349), 260)        // F4
+                4'd5:  `NOTE(0, 60)
+                4'd6:  `NOTE(`HP(330), 110)        // E4~D#4 떨림
+                4'd7:  `NOTE(`HP(311), 110)
+                4'd8:  `NOTE(`HP(330), 110)
+                4'd9:  `NOTE(`HP(311), 110)
+                4'd10: `NOTE(`HP(330), 110)
+                4'd11: `NOTE(`HP(311), 110)
+                4'd12: `NOTE(`HP(294), 450)        // D4 길게
                 default: ;
             endcase
             S_OVER: case (idx)
